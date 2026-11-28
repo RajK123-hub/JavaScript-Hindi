@@ -51,7 +51,7 @@ promiseFour.then((user)=>{
 }).finally(()=>console.log("Finally the promise is either resolved or rejected"))
 
 
-const promiseFive = new Promise(function(){
+const promiseFive = new Promise(function(resolve,reject){
     setTimeout(function(){
         let error= true
         if(!error){
@@ -73,3 +73,17 @@ async function consumePromiseFive(){
     }
 }
 consumePromiseFive()
+
+
+async function getAllUsers(){
+    try{
+        const response=await fetch('https://jsonplaceholder.typicode.com/users')
+        const data= await response.json()
+        console.log(data);
+    }
+    catch(error){
+        console.log("E :",error)
+    }
+}
+
+getAllUsers()
